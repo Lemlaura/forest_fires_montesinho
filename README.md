@@ -28,19 +28,14 @@ An end-to-end data science project analyzing meteorological, spatial, and Fire W
 1. Regression Phase (Predicting log1p(area))
 
 
-Model	Test RMSE (log)	Test MAE (log)	Test R² (log)	Test RMSE (ha)	Test MAE (ha)
-Mean Baseline
-	1.3012	1.1394	-0.0135	20.28	7.58
-Baseline OLS (14 vars)
-	1.2743	1.0801	0.0279	20.19	7.47
-Model 1: AIC Selected (6 vars)
-	1.2880	1.0998	0.0070	20.23	7.50
-Model 2: Poly + Interaction (16 vars)
-	1.2472	1.0558	0.0689	20.15	7.39
-RidgeCV (alpha = 31.62)
-	1.2623	1.0913	0.0462	20.18	7.47
-LassoCV (alpha = 0.0316)
-	1.2900	1.1254	0.0039	20.26	7.55
+|Model|	Test RMSE (log)|	Test MAE (log)|	Test R² (log)|	Test RMSE (ha)	|Test MAE (ha)|
+|--|--|--|--|--|--|
+|Mean Baseline|	1.3012|	1.1394|	-0.0135|	20.28|	7.58|
+|Baseline OLS (14 vars)|	1.2743|	1.0801|	0.0279|	20.19|	7.47|
+|Model 1: AIC Selected (6 vars)|	1.2880|	1.0998|	0.0070|	20.23|	7.50|
+|Model 2: Poly + Interaction (16 vars)|	1.2472|	1.0558|	0.0689|	20.15|	7.39|
+|RidgeCV (alpha = 31.62)|	1.2623|	1.0913|	0.0462|	20.18	|7.47|
+|LassoCV (alpha = 0.0316)|	1.2900	|1.1254|	0.0039|	20.26|	7.55|
 
 • Diagnostic Takeaways:
 	• Multicollinearity: Drought Code (DC) exhibited high Variance Inflation (VIF = 9.67), which was resolved via AIC backward elimination (Model 1, F-test p = 0.0222, AIC = 1449.91) and L2 shrinkage (Ridge).
@@ -48,18 +43,13 @@ LassoCV (alpha = 0.0316)
 
 2. Classification Phase (Predicting Large Fires > 5 ha)
 
-
-Model	Accuracy	Large Fire Recall	Large Fire Precision	Large Fire F1	ROC-AUC
-Logistic Regression (Default 0.50)
-	0.718	0.000	0.000	0.000	0.660
-Random Forest (Default 0.50)
-	0.689	0.103	0.333	0.158	0.563
-Balanced Logistic (Threshold 0.50)
-	0.602	0.414	0.333	0.369	0.644
-Balanced Logistic (Threshold 0.40) [Selected]
-	0.447	0.897	0.325	0.477	0.644
-Balanced Random Forest (Threshold 0.40)
-	0.592	0.448	0.333	0.382	0.548
+|Model|	Accuracy|	Large Fire Recall|	Large Fire Precision|	Large Fire F1|	ROC-AUC|
+|--|--|--|--|--|--|
+|Logistic Regression (Default 0.50)|	0.718|	0.000|	0.000|	0.000|	0.660|
+|Random Forest (Default 0.50)|	0.689|	0.103|	0.333|	0.158|	0.563|
+|Balanced Logistic (Threshold 0.50)|	0.602|	0.414|	0.333|	0.369|	0.644|
+|Balanced Logistic (Threshold 0.40) [Selected]|	0.447|	0.897|	0.325|	0.477|	0.644|
+|Balanced Random Forest (Threshold 0.40)|	0.592|	0.448|	0.333|	0.382|	0.548|
 
 • Key Risk Drivers: Temperature (temp = 0.152), Relative Humidity (RH = 0.131), Duff Moisture Code (DMC = 0.105), Drought Code (DC = 0.104), and wind speed (wind = 0.101) ranked as the top predictors of severe fire events alongside park coordinates (X = 0.091, Y = 0.062).
 
